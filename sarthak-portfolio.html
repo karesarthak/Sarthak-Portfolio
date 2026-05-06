@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarthak Kare — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f7ff;
+      color: #1a1a2e;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      border-bottom: 1px solid #e8e4ff;
+      padding: 1rem 2.5rem;
+      display: flex; justify-content: center; /* Centered navigation */
+      align-items: center;
+    }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: #666; transition: color 0.2s; }
+    nav a:hover { color: #6c5ce7; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(135deg, #f0eeff 0%, #fff 60%, #ede8ff 100%);
+    }
+    .hero-badge {
+      background: white; border: 1px solid #e0d8ff;
+      border-radius: 20px; padding: 0.35rem 1rem;
+      font-size: 0.78rem; color: #888; margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700; color: #1a1a2e;
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .hero-roles {
+      font-size: 0.95rem; color: #666;
+      margin-bottom: 0.8rem;
+    }
+    .hero-tagline {
+      font-size: 1rem; color: #6c5ce7;
+      font-style: italic; margin-bottom: 2rem;
+    }
+    .hero-btn {
+      background: #1a1a2e; color: white;
+      padding: 0.85rem 2rem; border-radius: 8px;
+      text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .hero-btn:hover { background: #6c5ce7; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: #6c5ce7; margin-bottom: 0.5rem;
+    }
+    h2 { font-size: 1.9rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.5rem; }
+    .section-sub { font-size: 0.92rem; color: #888; margin-bottom: 2.5rem; }
+
+    /* ABOUT */
+    #about { background: white; }
+    .about-text {
+      font-size: 0.95rem; color: #444; line-height: 1.8;
+      max-width: 620px; margin-bottom: 2rem;
+    }
+    .about-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .about-card {
+      background: #f8f7ff; border: 1px solid #e8e4ff;
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .about-card .icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .about-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .about-card p  { font-size: 0.8rem; color: #888; line-height: 1.5; }
+
+    /* TECH STACK */
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+    .chip {
+      background: #f0eeff; border: 1px solid #dcd4ff;
+      border-radius: 6px; padding: 0.28rem 0.7rem;
+      font-size: 0.74rem; font-weight: 500; color: #6c5ce7;
+    }
+
+    /* PROJECTS (Software) */
+    #projects { background: #f8f7ff; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+    .project-card {
+      background: white; border: 1px solid #e8e4ff;
+      border-radius: 14px; padding: 1.8rem;
+      transition: box-shadow 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 24px rgba(108,92,231,0.1); }
+    .project-event { font-size: 0.7rem; font-weight: 600; color: #6c5ce7; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+    .project-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .project-role { font-size: 0.78rem; color: #888; margin-bottom: 0.8rem; }
+    .project-card p { font-size: 0.85rem; color: #555; line-height: 1.6; margin-bottom: 1rem; }
+    .project-features { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #999; margin-bottom: 0.5rem; }
+    .project-card ul { list-style: none; margin-bottom: 1rem; }
+    .project-card li { font-size: 0.82rem; color: #555; padding: 0.15rem 0; }
+    .project-card li::before { content: '• '; color: #a29bfe; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag {
+      background: #f0eeff; color: #6c5ce7;
+      font-size: 0.7rem; font-weight: 500;
+      padding: 0.22rem 0.65rem; border-radius: 4px;
+    }
+    .project-link {
+      display: inline-block; font-size: 0.8rem; font-weight: 600;
+      color: #6c5ce7; text-decoration: none;
+      border: 1px solid #dcd4ff; border-radius: 6px;
+      padding: 0.4rem 0.9rem; transition: all 0.2s;
+    }
+    .project-link:hover { background: #6c5ce7; color: white; }
+
+    /* PHYSICAL PROJECTS */
+    #physical-projects { background: white; } 
+    #physical-projects .project-card { background: #f8f7ff; }
+
+    /* JOURNEY / EXPERIENCES */
+    #journey { background: #f8f7ff; }
+    .journey-main {
+      background: white; border: 1px solid #e8e4ff;
+      border-radius: 14px; padding: 2rem; margin-bottom: 1.2rem;
+    }
+    .journey-main h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .journey-date { font-size: 0.78rem; color: #6c5ce7; font-weight: 600; margin-bottom: 1.2rem; }
+    .journey-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .j-col h5 { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #999; margin-bottom: 0.5rem; }
+    .j-col ul { list-style: none; }
+    .j-col li { font-size: 0.82rem; color: #555; padding: 0.15rem 0; }
+    .j-col li::before { content: '• '; color: #a29bfe; }
+    .journey-note {
+      background: #f0eeff; border-left: 3px solid #6c5ce7;
+      border-radius: 0 8px 8px 0; padding: 0.8rem 1rem; margin-top: 1.2rem;
+      font-size: 0.82rem; color: #555; line-height: 1.6;
+    }
+
+    /* CREDENTIALS */
+    #credentials { background: white; } 
+    .creds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .cred-card {
+      background: #f8f7ff; border: 1px solid #e8e4ff;
+      border-radius: 12px; padding: 1.4rem;
+    }
+    .cred-card .icon { font-size: 1.2rem; margin-bottom: 0.7rem; }
+    .cred-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.8rem; color: #1a1a2e; border-bottom: 1px solid #e8e4ff; padding-bottom: 0.5rem; }
+    .cred-item { margin-bottom: 0.55rem; }
+    .cred-name   { font-size: 0.8rem; color: #444; }
+    .cred-issuer { font-size: 0.7rem; color: #6c5ce7; font-weight: 600; }
+    .creds-note  { font-size: 0.8rem; color: #888; margin-top: 1.2rem; }
+
+    /* CONTACT */
+    #contact { background: #f8f7ff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 0.8rem; }
+    .ci {
+      background: white; border: 1px solid #e8e4ff;
+      border-radius: 10px; padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 0.9rem;
+      text-decoration: none; color: inherit;
+    }
+    .ci-icon { font-size: 1.1rem; }
+    .ci-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #999; }
+    .ci-val   { font-size: 0.85rem; font-weight: 500; color: #1a1a2e; }
+
+    .contact-form {
+      background: white; border: 1px solid #e8e4ff;
+      border-radius: 14px; padding: 2rem;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; font-family: 'Poppins', sans-serif;
+      background: #f8f7ff; border: 1px solid #e8e4ff;
+      border-radius: 8px; padding: 0.7rem 0.9rem;
+      font-size: 0.85rem; color: #1a1a2e; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: #6c5ce7; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #bbb; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-send {
+      width: 100%; padding: 0.85rem;
+      background: #1a1a2e; color: white; border: none;
+      border-radius: 8px; font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-send:hover { background: #6c5ce7; }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a2e; color: rgba(255,255,255,0.4);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.8rem;
+    }
+    footer strong { color: #a29bfe; }
+    footer a { color: #a29bfe; text-decoration: none; margin: 0 0.5rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header { padding: 1rem 1.2rem; }
+      nav ul { display: none; }
+      .about-cards, .creds-grid, .journey-cols { grid-template-columns: 1fr; }
+      .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+      section { padding: 3.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Software</a></li>
+      <li><a href="#physical-projects">Hardware</a></li>
+      <li><a href="#journey">Experiences</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">📍 Alandi, Pune | Satara, Maharashtra</div>
+  <h1>Sarthak Kare</h1>
+  <p class="hero-roles">B.Tech Data Science Student &nbsp;|&nbsp; AI Builder</p>
+  <p class="hero-tagline">Engineering precision meets innovative problem-solving.</p>
+  <a href="#projects" class="hero-btn">Explore My Work ↓</a>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2>Executive Summary</h2>
+    <p class="about-text">
+      Data Science student focused on building functional AI systems with a strong emphasis on real-world problem solving, system design, and production-level thinking. I combine data-driven programming and modern AI development to deliver high-performance solutions.
+    </p>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="icon">🤖</div>
+        <h4>AI Systems</h4>
+        <p>Building functional AI systems with production-level thinking</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🌐</div>
+        <h4>Problem Solving</h4>
+        <p>Real-world problem solving through data-driven approaches</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">⚡</div>
+        <h4>Performance Mindset</h4>
+        <p>Highly disciplined approach to executing scalable software solutions</p>
+      </div>
+    </div>
+    <div class="stack-chips">
+      <span class="chip">Python (OOP)</span>
+      <span class="chip">C</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Oracle SQL</span>
+      <span class="chip">NumPy</span>
+      <span class="chip">Tableau</span>
+      <span class="chip">Orange Tool</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Projects</div>
+    <h2>Software Projects</h2>
+    <p class="section-sub">Production-ready projects that demonstrate full-stack thinking and AI integration.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-event">Datathon 2026</div>
+        <h3>Smart Internship Tracker</h3>
+        <div class="project-role">Lead Developer — Team QuadraQuorum</div>
+        <p>Full-stack modular system with scalable backend services and internship lifecycle tracking database.</p>
+        <div class="project-features">Key Features</div>
+        <ul>
+          <li>Chrome Extension with DOM scraping</li>
+          <li>NLP Resume-JD Matching</li>
+          <li>Automated reminders via node-cron</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB</span>
+        </div>
+        <a href="https://brilliant-pavlova-35d62b.netlify.app" target="_blank" class="project-link">↗ View Live</a>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-event">GDG TechSprint 2026</div>
+        <h3>College Navigation System</h3>
+        <div class="project-role">Lead Developer — Team Forge</div>
+        <p>An interactive digital mapping and routing solution to help students, faculty, and visitors seamlessly navigate the college campus.</p>
+        <div class="project-features">Key Features</div>
+        <ul>
+          <li>Interactive campus map rendering</li>
+          <li>Point-to-point routing logic</li>
+          <li>Searchable building database</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Web Development</span>
+          <span class="tag">Graph Algorithms</span>
+        </div>
+        <a href="#" target="_blank" class="project-link">↗ View Live</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-event">Design Thinking</div>
+        <h3>Hackathon Finder</h3>
+        <div class="project-role">Developer</div>
+        <p>A web application that helps students discover and track upcoming hackathons and coding competitions.</p>
+        <div class="project-features">Key Features</div>
+        <ul>
+          <li>Search and filter hackathons</li>
+          <li>Real-time event updates</li>
+          <li>User-friendly interface</li>
+          <li>Web deployment</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Web Development</span>
+        </div>
+        <a href="#" target="_blank" class="project-link">↗ View Live</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="physical-projects">
+  <div class="container">
+    <div class="section-label">Hardware</div>
+    <h2>Physical Projects</h2>
+    <p class="section-sub">Hands-on engineering projects involving electronics, hardware design, and mechanics.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-event">Hardware / Electronics</div>
+        <h3>Electronic Voting Machine</h3>
+        <p>A functional electronic voting system built from scratch focusing on secure input handling and digital logic design.</p>
+        <div class="project-features">Key Components</div>
+        <ul>
+          <li>Logic gate configurations</li>
+          <li>Signal demultiplexers</li>
+          <li>Hardware circuit design</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Digital Electronics</span>
+          <span class="tag">Hardware</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-event">Automotive / EV</div>
+        <h3>Electric Scooter</h3>
+        <p>A custom-built, tri-standing electric scooter engineered for stable and efficient personal mobility.</p>
+        <div class="project-features">Key Features</div>
+        <ul>
+          <li>Tri-wheel standing architecture</li>
+          <li>Electric motor integration</li>
+          <li>Custom chassis fabrication</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">EV Design</span>
+          <span class="tag">Mechanics</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="container">
+    <div class="section-label">Experiences</div>
+    <h2>Immersive Learning &amp; Wellness</h2>
+    <p class="section-sub">Transformative educational journeys that foster mental resilience, holistic well-being, and a broader perspective.</p>
+
+    <div class="journey-main">
+      <h3>Kaivalyadhama Yoga Institute</h3>
+      <div class="journey-date">Educational Tour — Lonavala, Maharashtra</div>
+      <div class="journey-cols">
+        <div class="j-col">
+          <h5>🧘 Holistic Synthesis</h5>
+          <ul>
+            <li>Deep dive into traditional yogic sciences</li>
+            <li>Mastering mind-body synchrony</li>
+          </ul>
+        </div>
+        <div class="j-col">
+          <h5>🧠 Mental Resilience</h5>
+          <ul>
+            <li>Advanced mindfulness techniques</li>
+            <li>Effective stress mitigation</li>
+          </ul>
+        </div>
+        <div class="j-col">
+          <h5>🔬 Scientific Wellness</h5>
+          <ul>
+            <li>Evidence-based health practices</li>
+            <li>Optimizing cognitive peak performance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="journey-note">
+        This immersive tour provided a profound look into the intersection of ancient yogic wisdom and modern science, reinforcing the mental discipline and deep focus required to excel in high-stakes engineering environments.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="container">
+    <div class="section-label">Credentials</div>
+    <h2>Professional Certifications</h2>
+    <p class="section-sub">Verified credentials from leading technology companies and institutions.</p>
+    <div class="creds-grid">
+
+      <div class="cred-card">
+        <div class="icon">✨</div>
+        <h4>AI / LLM Systems — Anthropic</h4>
+        <div class="cred-item">
+          <div class="cred-name">AI Fluency Framework</div>
+          <div class="cred-issuer">Anthropic</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-name">Claude 101</div>
+          <div class="cred-issuer">Anthropic</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-name">AI Fluency for Students</div>
+          <div class="cred-issuer">Anthropic</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-name">AI Fluency for Nonprofits</div>
+          <div class="cred-issuer">Anthropic</div>
+        </div>
+      </div>
+
+      <div class="cred-card">
+        <div class="icon">🐍</div>
+        <h4>Python — Cisco</h4>
+        <div class="cred-item">
+          <div class="cred-name">Python Essentials 1</div>
+          <div class="cred-issuer">Cisco / MITAOE</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-name">Python Essentials 2 (OOP)</div>
+          <div class="cred-issuer">Cisco</div>
+        </div>
+      </div>
+
+      <div class="cred-card">
+        <div class="icon">🧠</div>
+        <h4>Artificial Intelligence — IBM</h4>
+        <div class="cred-item">
+          <div class="cred-name">IBM AI Fundamentals</div>
+          <div class="cred-issuer">IBM</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-name">Career Management Essentials</div>
+          <div class="cred-issuer">IBM</div>
+        </div>
+      </div>
+
+      <div class="cred-card">
+        <div class="icon">🌐</div>
+        <h4>Web Development</h4>
+        <div class="cred-item">
+          <div class="cred-name">JavaScript Intensive (30 Hours)</div>
+          <div class="cred-issuer">Codecademy / IBM</div>
+        </div>
+      </div>
+
+    </div>
+    <p class="creds-note">✦ 9 verified credentials · 100+ hours of training</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2>Let's Connect</h2>
+    <p class="section-sub">Have a project in mind or want to collaborate? Reach out and let's build something together.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="mailto:karesarthak10@gmail.com" class="ci">
+          <div class="ci-icon">📧</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-val">karesarthak10@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+919022292663" class="ci">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-val">+91 9022292663</div>
+          </div>
+        </a>
+        <div class="ci">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-val">Alandi, Pune | Satara, Maharashtra</div>
+          </div>
+        </div>
+        <a href="https://github.com/karesarthak" target="_blank" class="ci">
+          <div class="ci-icon">🔗</div>
+          <div>
+            <div class="ci-label">GitHub</div>
+            <div class="ci-val">github.com/karesarthak</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/sarthak-kare-aa23183a8" target="_blank" class="ci">
+          <div class="ci-icon">💼</div>
+          <div>
+            <div class="ci-label">LinkedIn</div>
+            <div class="ci-val">linkedin.com/in/sarthak-kare-aa23183a8</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="fname">Name</label>
+          <input type="text" id="fname" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="femail">Email</label>
+          <input type="email" id="femail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" placeholder="What would you like to discuss?"></textarea>
+        </div>
+        <button class="btn-send" onclick="handleSend()">Send Message ✉</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>Sarthak Kare</strong> &nbsp;·&nbsp;
+    <a href="https://github.com/karesarthak" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/sarthak-kare-aa23183a8" target="_blank">LinkedIn</a>
+    <a href="mailto:karesarthak10@gmail.com">Email</a>
+  </p>
+</footer>
+
+<script>
+  // Smooth nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#6c5ce7' : '';
+    });
+  });
+
+  // Contact form
+  function handleSend() {
+    const name  = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const msg   = document.getElementById('fmsg').value.trim();
+    if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
+    window.location.href = `mailto:karesarthak10@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg)}%0A%0AFrom: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}`;
+  }
+</script>
+
+</body>
+</html>
